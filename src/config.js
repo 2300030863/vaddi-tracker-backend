@@ -8,7 +8,7 @@ export function loadConfig(env = process.env) {
     BREVO_SENDER_EMAIL = 'no-reply@vadditrack.in',
     BREVO_SENDER_NAME = 'VaddiTrack',
     PORT = 5000,
-    CLIENT_ORIGIN = 'http://localhost:5173',
+    CLIENT_ORIGIN = 'http://localhost:5173,https://vaddik.vercel.app',
     NODE_ENV = 'development',
   } = env;
   const dbUri = TIDB_URI || DATABASE_URL || MYSQL_URI;
@@ -23,7 +23,7 @@ export function loadConfig(env = process.env) {
     brevoSenderEmail: BREVO_SENDER_EMAIL.trim(),
     brevoSenderName: BREVO_SENDER_NAME.trim(),
     port: Number(PORT),
-    origins: CLIENT_ORIGIN.split(',').map((s) => s.trim()),
+    origins: CLIENT_ORIGIN.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean),
     production: NODE_ENV === 'production',
   };
 }
