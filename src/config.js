@@ -16,6 +16,8 @@ export function loadConfig(env = process.env) {
     throw new Error('JWT_SECRET must be a random string of at least 32 characters (see .env.example).');
   }
   if (!dbUri) throw new Error('TIDB_URI (or DATABASE_URL) is required (see .env.example).');
+  const defaultOrigins = ['http://localhost:5173', 'https://vaddik.vercel.app'];
+  const envOrigins = CLIENT_ORIGIN.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
   return {
     jwtSecret: JWT_SECRET,
     dbUri,
@@ -23,7 +25,7 @@ export function loadConfig(env = process.env) {
     brevoSenderEmail: BREVO_SENDER_EMAIL.trim(),
     brevoSenderName: BREVO_SENDER_NAME.trim(),
     port: Number(PORT),
-    origins: CLIENT_ORIGIN.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean),
+    origins: [...new Set([...defaultOrigins, ...envOrigins])],
     production: NODE_ENV === 'production',
   };
 }
