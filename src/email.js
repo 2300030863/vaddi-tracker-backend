@@ -51,10 +51,11 @@ export async function sendOtpEmail(config, { to, otp, purpose }) {
     }),
   });
 
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    console.error('Brevo email error:', res.status, err);
-    throw new HttpError(502, err.message || 'Failed to send OTP email via Brevo');
+    console.error('Brevo email error:', res.status, data);
+    throw new HttpError(502, data.message || 'Failed to send OTP email via Brevo');
   }
+  console.log('Brevo OTP email accepted:', { to, purpose, messageId: data.messageId });
   return true;
 }
